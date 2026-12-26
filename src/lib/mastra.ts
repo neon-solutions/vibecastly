@@ -13,11 +13,11 @@ const openai = createOpenAI({
   baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/openai/v1`,
 });
 
-export const MODEL = 'gpt-5-mini';
+export const MODEL = 'gpt-5-4-mini';
 
 // Strong gatekeeper. Anthropic ids are no longer in the catalog; Mastra 1.47+
 // reads NEON_AI_GATEWAY_* for `neon/<id>`.
-export const MODERATION_MODEL = 'neon/gpt-5';
+export const MODERATION_MODEL = 'neon/gpt-5-4';
 
 const PROFILE_TEMPLATE = `# Creator Profile
 - **Preferred subjects**:
@@ -63,9 +63,8 @@ export const imageAgent = new Agent({
   },
 });
 
-// Tool-less text agent that rewrites the per-user profile. No tools (the gateway
-// 502s this model with any function tool), so it returns the updated profile as
-// plain text which we persist to Postgres ourselves.
+// Tool-less text agent that rewrites the per-user profile. It returns the updated
+// profile as plain text which we persist to Postgres ourselves.
 export const profileAgent = new Agent({
   id: 'profile',
   name: 'profile',
